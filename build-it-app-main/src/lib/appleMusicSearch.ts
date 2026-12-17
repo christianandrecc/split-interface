@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "./configuredZod.js";
 import { supabase } from "@/integrations/supabase/client";
 import { appleMusicTrackSchema } from "./appleMusicCatalog";
 

@@ -472,8 +472,12 @@ export async function loadSplitSheetDocuments(profile?: UserProfile, onLoadError
   }
 }
 
-export async function loadSplitSheetDocumentForExport(snapshot: StoredSplitSheetDocument): Promise<StoredSplitSheetDocument> {
-  if (!isSupabaseConfigured || splitSheetCanUseLocalDraftFallback(snapshot)) return snapshot;
+// Bind provenance to the read that supplied the record for the PDF model.
+// Configured clients can still export unsent drafts without a server read.
+export async function loadSplitSheetExportSource(snapshot: StoredSplitSheetDocument) {
+  if (!isSupabaseConfigured || splitSheetCanUseLocalDraftFallback(snapshot)) {
+    return { document: snapshot, evidenceSource: "local" as const };
+  }
   await getActiveUserId();
   // Reuse the participant-scoped RPC. An inaccessible or failed read must not export stale data.
   const { data, error } = await supabase.rpc("load_my_split_sheets");
@@ -481,7 +485,11 @@ export async function loadSplitSheetDocumentForExport(snapshot: StoredSplitSheet
   const row = ((data ?? []) as SplitSheetRpcRow[]).find((item) => item.id === snapshot.id);
   const document = row ? rpcRowToDocument(row) : null;
   if (!document) throw new Error("This split sheet is no longer available to your account. Refresh and reopen it.");
-  return document;
+  return { document, evidenceSource: "server" as const };
+}
+
+export async function loadSplitSheetDocumentForExport(snapshot: StoredSplitSheetDocument): Promise<StoredSplitSheetDocument> {
+  return (await loadSplitSheetExportSource(snapshot)).document;
 }
 
 export async function saveSplitSheetDocument(

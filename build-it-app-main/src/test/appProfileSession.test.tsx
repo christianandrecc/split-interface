@@ -4,6 +4,7 @@ import App from "@/App";
 import { profileSessionMatchesSignIn } from "@/lib/profileSessionCache";
 import { createEmptyProfile, type UserProfile } from "@/lib/userProfile";
 import { supabase } from "@/integrations/supabase/client";
+import { AuthenticatedProfileLoadError } from "@/lib/profileStorage";
 
 const mocks = vi.hoisted(() => ({
   createSupabaseAccountProfile: vi.fn(),
@@ -456,5 +457,52 @@ describe("App profile session loading", () => {
     expect(cachedSession.userId).toBe("same-auth-user");
     expect(cachedSession.profile.authUserId).toBe("same-auth-user");
     expect(cachedSession.profile.displayName).toBe("Fresh Chori");
+  });
+
+  it("does not replace a loaded account with a delayed sign-in profile failure", async () => {
+    mocks.loadProfileSessionForActiveSession.mockResolvedValueOnce(null);
+    let failSignIn!: (error: Error) => void;
+    mocks.signInAndLoadSupabaseProfile.mockImplementationOnce(() => new Promise((_, reject) => { failSignIn = reject; }));
+    markOnboardingComplete("current-user");
+    render(<App />);
+    await screen.findByRole("heading", { name: "Personal information" });
+    fireEvent.click(screen.getByRole("button", { name: "Sign In" }));
+    fireEvent.change(screen.getByRole("textbox", { name: /email address/i }), { target: { value: "artist@example.test" } });
+    fireEvent.change(screen.getByLabelText(/password/i), { target: { value: "synthetic-password" } });
+    fireEvent.click(screen.getAllByRole("button", { name: "Sign In" }).at(-1)!);
+    mocks.loadProfileSessionForActiveSession.mockResolvedValueOnce({ userId: "current-user", profile: makeProfile({ displayName: "Signed-in Artist" }) });
+    emitAuth("SIGNED_IN", "current-user");
+    await screen.findByRole("heading", { name: "Your Profile" });
+    await act(async () => failSignIn(new AuthenticatedProfileLoadError("current-user")));
+    expect(screen.getByRole("heading", { name: "Your Profile" })).toBeInTheDocument();
+    expect(screen.getByText("Signed-in Artist")).toBeInTheDocument();
+    expect(JSON.parse(localStorage.getItem("split.userProfileSession.v1")!).userId).toBe("current-user");
+  });
+
+  it.each(["failure", "missing-session"])("does not replace a completed sign-in with an older background %s", async failure => {
+    mocks.loadProfileSessionForActiveSession.mockResolvedValueOnce(null);
+    let completeSignIn!: (value: unknown) => void;
+    let completeRestore!: (value: unknown) => void;
+    let failRestore!: (error: Error) => void;
+    mocks.signInAndLoadSupabaseProfile.mockImplementationOnce(() => new Promise(resolve => { completeSignIn = resolve; }));
+    markOnboardingComplete("current-user");
+    render(<App />);
+    await screen.findByRole("heading", { name: "Personal information" });
+    fireEvent.click(screen.getByRole("button", { name: "Sign In" }));
+    fireEvent.change(screen.getByRole("textbox", { name: /email address/i }), { target: { value: "artist@example.test" } });
+    fireEvent.change(screen.getByLabelText(/password/i), { target: { value: "synthetic-password" } });
+    fireEvent.click(screen.getAllByRole("button", { name: "Sign In" }).at(-1)!);
+    mocks.loadProfileSessionForActiveSession.mockImplementationOnce(() => new Promise((resolve, reject) => { completeRestore = resolve; failRestore = reject; }));
+    emitAuth("SIGNED_IN", "current-user");
+    await waitFor(() => expect(mocks.loadProfileSessionForActiveSession).toHaveBeenCalledTimes(2));
+    await act(async () => completeSignIn({ userId: "current-user", profile: makeProfile({ displayName: "Signed-in Artist" }), saved: true }));
+    await act(async () => {
+      if (failure === "failure") failRestore(new Error("Synthetic stale read failure"));
+      else completeRestore(null);
+    });
+    expect(screen.getByRole("heading", { name: "Your Profile" })).toBeInTheDocument();
+    expect(screen.getByText("Signed-in Artist")).toBeInTheDocument();
+    expect(JSON.parse(localStorage.getItem("split.userProfileSession.v1")!).userId).toBe("current-user");
+    expect(screen.queryByRole("heading", { name: "Sign in to SPLIT" })).not.toBeInTheDocument();
   });
 });

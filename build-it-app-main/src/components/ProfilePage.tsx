@@ -615,7 +615,7 @@ function CollaboratorProfilePreview({ profile, displayName }: { profile: UserPro
         {profile.profileImageUrl ? (
           <img src={profile.profileImageUrl} alt="" className="h-14 w-14 rounded-full object-cover" />
         ) : (
-          <div className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-full bg-primary/10 text-lg font-bold text-primary">
+          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-primary/10 text-lg font-bold text-primary">
             {getInitials(displayName)}
           </div>
         )}
@@ -709,7 +709,7 @@ function HelpTip({ content }: { content: string }) {
         <button
           type="button"
           aria-label="Help"
-          className="inline-flex h-5 w-5 items-center justify-center rounded-full text-muted-foreground hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="inline-flex h-5 w-5 items-center justify-center rounded-full text-muted-foreground hover:bg-secondary hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
         >
           <HelpCircle className="h-3.5 w-3.5" />
         </button>

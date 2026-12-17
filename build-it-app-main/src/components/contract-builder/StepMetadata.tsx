@@ -46,7 +46,7 @@ function TextInput({
       max={max}
       onChange={(event) => onChange(event.target.value)}
       placeholder={placeholder}
-      className="h-11 min-w-0 w-full rounded-lg border border-border bg-card px-3 text-sm placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-ring/30"
+      className="h-11 min-w-0 w-full rounded-lg border border-border bg-card px-3 text-sm placeholder:text-muted-foreground/50 focus:outline-hidden focus:ring-2 focus:ring-ring/30"
     />
   );
 }
@@ -81,7 +81,7 @@ export default function StepMetadata({ data, signedInArtistName, onChange }: Pro
 
   return (
     <div>
-      <h1 tabIndex={-1} className="mb-6 text-2xl font-bold outline-none">Create a New Split</h1>
+      <h1 tabIndex={-1} className="mb-6 text-2xl font-bold outline-hidden">Create a New Split</h1>
 
       <div className="space-y-5">
         <FieldGroup icon={Music} label="Work Title" htmlFor="work-title">
@@ -143,7 +143,7 @@ export default function StepMetadata({ data, signedInArtistName, onChange }: Pro
                   value={data.workNotes}
                   onChange={(event) => onChange({ workNotes: event.target.value })}
                   placeholder="Optional notes for context, session, or creative intent."
-                  className="min-h-24 w-full resize-y rounded-lg border border-border bg-card px-3 py-2 text-sm placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-ring/30"
+                  className="min-h-24 w-full resize-y rounded-lg border border-border bg-card px-3 py-2 text-sm placeholder:text-muted-foreground/50 focus:outline-hidden focus:ring-2 focus:ring-ring/30"
                 />
               </FieldGroup>
             </div>

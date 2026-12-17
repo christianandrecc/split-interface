@@ -26,12 +26,12 @@ function Toggle({
     >
       <div className="flex items-start gap-3">
         <span
-          className={`mt-0.5 h-5 w-9 flex-shrink-0 rounded-full relative transition-colors ${
+          className={`mt-0.5 h-5 w-9 shrink-0 rounded-full relative transition-colors ${
             checked ? "bg-primary" : "bg-border"
           }`}
         >
           <span
-            className={`absolute top-0.5 h-4 w-4 rounded-full bg-primary-foreground shadow-sm transition-transform ${
+            className={`absolute top-0.5 h-4 w-4 rounded-full bg-primary-foreground shadow-xs transition-transform ${
               checked ? "translate-x-4" : "translate-x-0.5"
             }`}
           />
@@ -49,7 +49,7 @@ function DefaultCard({ label, desc }: { label: string; desc: string }) {
   return (
     <div className="w-full rounded-xl border border-[hsl(var(--split-verified)/0.25)] bg-[hsl(var(--split-verified)/0.07)] p-4">
       <div className="flex items-start gap-3">
-        <CheckCircle2 className="mt-0.5 h-5 w-5 flex-shrink-0 text-[hsl(var(--split-verified))]" />
+        <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[hsl(var(--split-verified))]" />
         <div>
           <div className="text-sm font-semibold text-foreground">{label}</div>
           <div className="mt-1 text-xs leading-relaxed text-muted-foreground">{desc}</div>
@@ -73,7 +73,7 @@ function SigningSummary() {
       <div className="grid gap-2">
         {items.map((item) => (
           <div key={item} className="flex gap-2 text-xs leading-5 text-muted-foreground">
-            <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-primary" />
+            <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
             <span>{item}</span>
           </div>
         ))}
@@ -164,19 +164,19 @@ export default function StepSignatures({ data, onChange }: Props) {
                         max={data.parties.length}
                         value={p.signingOrder}
                         onChange={(e) => updateOrder(p.id, Number(e.target.value))}
-                        className="w-12 rounded-md border border-border bg-background px-2 py-1 text-xs text-center tabular-nums focus:outline-none focus:ring-2 focus:ring-ring/30"
+                        className="w-12 rounded-md border border-border bg-background px-2 py-1 text-xs text-center tabular-nums focus:outline-hidden focus:ring-2 focus:ring-ring/30"
                       />
                     </div>
                   )}
                   <button
                     onClick={() => updateSigner(p.id, !p.isSigner)}
-                    className={`h-5 w-9 rounded-full relative transition-colors flex-shrink-0 ${
+                    className={`h-5 w-9 rounded-full relative transition-colors shrink-0 ${
                       p.isSigner ? "bg-primary" : "bg-border"
                     }`}
                     aria-label="Toggle required signer"
                   >
                     <span
-                      className={`absolute top-0.5 h-4 w-4 rounded-full bg-primary-foreground shadow-sm transition-transform ${
+                      className={`absolute top-0.5 h-4 w-4 rounded-full bg-primary-foreground shadow-xs transition-transform ${
                         p.isSigner ? "translate-x-4" : "translate-x-0.5"
                       }`}
                     />
@@ -219,7 +219,7 @@ export default function StepSignatures({ data, onChange }: Props) {
         </section>
 
         <div className="flex gap-3 rounded-lg border border-primary/15 bg-primary/5 px-4 py-3 text-xs leading-5 text-muted-foreground">
-          <Send className="mt-0.5 h-4 w-4 flex-shrink-0 text-primary" />
+          <Send className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
           <p>
             Master ownership, artist royalties, label royalties, distribution obligations, advances, and publishing commissions are outside this default SPLIT Sheet.
           </p>
