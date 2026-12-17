@@ -643,6 +643,7 @@ export default function Dashboard({
               onReloadDocuments={() => setReloadSplitSheets(current => current + 1)}
               reloading={loadingSplitSheets}
               onOpenAgreement={openAgreement}
+              onCompleteSigningIdentity={() => setActiveView("profile-edit")}
             />
           )}
           {activeView === "settings" && <SettingsPage userProfile={userProfile} onViewOnboardingAgain={onViewOnboardingAgain} />}
@@ -714,9 +715,9 @@ function GlobalSearchResults({
               key={result.id}
               type="button"
               onClick={() => onOpenAgreement(result.id)}
-              className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors hover:bg-accent focus:outline-none focus:ring-2 focus:ring-ring/30"
+              className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors hover:bg-accent focus:outline-hidden focus:ring-2 focus:ring-ring/30"
             >
-              <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
                 <FileText className="h-4 w-4" />
               </span>
               <span className="min-w-0 flex-1">
@@ -725,7 +726,7 @@ function GlobalSearchResults({
                   {result.status} · {result.description}
                 </span>
               </span>
-              <ChevronRight className="h-4 w-4 flex-shrink-0 text-muted-foreground" />
+              <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
             </button>
           ))}
         </SearchSection>
@@ -738,16 +739,16 @@ function GlobalSearchResults({
               key={profile.userId || profile.username}
               type="button"
               onClick={() => onOpenProfile(profile)}
-              className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors hover:bg-accent focus:outline-none focus:ring-2 focus:ring-ring/30"
+              className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors hover:bg-accent focus:outline-hidden focus:ring-2 focus:ring-ring/30"
             >
               {profile.profileImageUrl ? (
                 <img
                   src={profile.profileImageUrl}
                   alt=""
-                  className="h-9 w-9 flex-shrink-0 rounded-lg object-cover"
+                  className="h-9 w-9 shrink-0 rounded-lg object-cover"
                 />
               ) : (
-                <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-secondary text-primary">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-secondary text-primary">
                   <UserRound className="h-4 w-4" />
                 </span>
               )}
@@ -758,7 +759,7 @@ function GlobalSearchResults({
                   {profile.roleTags ? ` · ${profile.roleTags}` : ""}
                 </span>
               </span>
-              <ChevronRight className="h-4 w-4 flex-shrink-0 text-muted-foreground" />
+              <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
             </button>
           ))}
           {searchingProfiles && (
@@ -871,7 +872,7 @@ function AgreementActivityPage({
                     const { icon: Icon, tone, actionLabel } = notificationPresentation(notification);
                     return (
                     <div key={notification.id} className="flex items-start gap-3 rounded-lg border border-primary/20 bg-primary/5 p-3">
-                      <span className={`flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg ${tone}`}>
+                      <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${tone}`}>
                         <Icon className="h-4 w-4" />
                       </span>
                       <div className="min-w-0 flex-1">
@@ -911,7 +912,7 @@ function AgreementActivityPage({
                   return (
                   <div key={notification.id} className="rounded-lg border border-border bg-background p-3">
                     <div className="flex items-start gap-3">
-                      <span className={`flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg ${tone}`}>
+                      <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${tone}`}>
                         <Icon className="h-4 w-4" />
                       </span>
                       <div className="min-w-0 flex-1">
@@ -954,7 +955,7 @@ function AgreementActivityPage({
               return (
                 <div key={notification.id} className="grid gap-4 px-4 py-4 md:grid-cols-[1fr_auto] md:items-center">
                   <div className="flex gap-3">
-                    <span className={`mt-0.5 flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full ${tone}`}>
+                    <span className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${tone}`}>
                       <Icon className="h-4 w-4" />
                     </span>
                     <div className="min-w-0">
@@ -1033,7 +1034,7 @@ export function AgreementIcon({ type }: { type: Agreement["type"] }) {
     "Split Sheet": "SS",
   };
   return (
-    <div className={`h-8 w-8 rounded-lg flex items-center justify-center text-[10px] font-bold flex-shrink-0 ${colors[type]}`}>
+    <div className={`h-8 w-8 rounded-lg flex items-center justify-center text-[10px] font-bold shrink-0 ${colors[type]}`}>
       {initials[type]}
     </div>
   );

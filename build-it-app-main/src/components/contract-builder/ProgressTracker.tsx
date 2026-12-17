@@ -18,7 +18,7 @@ export default function ProgressTracker({
         <button key={step.id} type="button" aria-label={step.label}
           aria-current={current === step.id ? "step" : undefined}
           disabled={!canNavigate(step.id)} onClick={() => onNavigate(step.id)}
-          className={`flex min-h-14 min-w-0 items-center justify-center gap-2 border-b-2 px-1 py-3 text-[11px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-sm ${
+          className={`flex min-h-14 min-w-0 items-center justify-center gap-2 border-b-2 px-1 py-3 text-[11px] font-semibold transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring sm:text-sm ${
             current === step.id ? "border-primary text-foreground" : "border-transparent text-muted-foreground hover:text-foreground disabled:text-muted-foreground/50"
           }`}>
           <span aria-hidden="true" className={`hidden h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs sm:inline-flex ${

@@ -46,7 +46,7 @@ export default function SplitSheetDownloadButton({ source, viewerProfile, isFina
     <button type="button" onClick={exportPdf} disabled={!source || state === "pending"}
       aria-busy={state === "pending"} data-export-state={state}
       title={state === "pending" ? "Preparing PDF" : state === "ready" ? "PDF ready. Download requested." : undefined}
-      className="split-press inline-flex items-center gap-2 rounded-lg border border-[hsl(var(--split-allocation-1))] bg-background px-4 py-2.5 text-xs font-bold text-[hsl(var(--split-allocation-1))] shadow-sm hover:bg-secondary disabled:cursor-not-allowed disabled:opacity-50">
+      className="split-press inline-flex items-center gap-2 rounded-lg border border-[hsl(var(--split-allocation-1))] bg-background px-4 py-2.5 text-xs font-bold text-[hsl(var(--split-allocation-1))] shadow-xs hover:bg-secondary disabled:cursor-not-allowed disabled:opacity-50">
       <span className={`inline-flex h-3.5 w-3.5 shrink-0 ${state === "ready" ? "split-confirmation" : ""}`} aria-hidden="true">
         {state === "pending" ? <Loader2 className="h-full w-full animate-spin" /> : state === "ready" ? <CheckCircle2 className="h-full w-full" /> : <Download className="h-full w-full" />}
       </span>

@@ -29,6 +29,13 @@ export type ActiveProfileSession = {
   passwordRecovery?: boolean;
 };
 
+export class AuthenticatedProfileLoadError extends Error {
+  constructor(public readonly userId: string, public readonly passwordRecovery = false) {
+    super("Your sign-in succeeded, but your SPLIT profile could not be loaded.");
+    this.name = "AuthenticatedProfileLoadError";
+  }
+}
+
 export type PasswordResetResult = {
   requested: boolean;
 };
@@ -540,8 +547,15 @@ export async function loadProfileSessionForActiveSession(): Promise<ActiveProfil
     throw new Error("Your account changed while opening this link. Please request a new link.");
   }
 
-  const profile = await loadProfileForAuthUser(data.user);
-  return profile ? { userId: data.user.id, profile, passwordRecovery: Boolean(callback && callback.passwordRecovery) } : null;
+  const passwordRecovery = Boolean(callback && callback.passwordRecovery);
+  try {
+    const profile = await loadProfileForAuthUser(data.user);
+    if (!profile) throw new AuthenticatedProfileLoadError(data.user.id, passwordRecovery);
+    return { userId: data.user.id, profile, passwordRecovery };
+  } catch {
+    // A denied/failed profile read is not a failed Auth session. Never use a cached profile here.
+    throw new AuthenticatedProfileLoadError(data.user.id, passwordRecovery);
+  }
 }
 
 export async function loadProfileForActiveSession() {
@@ -683,7 +697,12 @@ export async function signInAndLoadSupabaseProfile(emailAddress: string, passwor
   if (error) throw new Error(error.message);
   if (!data.user) throw new Error("Supabase did not return a signed-in user.");
 
-  const storedProfile = await loadProfileForAuthUser(data.user);
+  let storedProfile: UserProfile | null;
+  try {
+    storedProfile = await loadProfileForAuthUser(data.user);
+  } catch {
+    throw new AuthenticatedProfileLoadError(data.user.id);
+  }
   if (storedProfile) {
     return { profile: storedProfile, saved: true, userId: data.user.id };
   }
@@ -691,8 +710,9 @@ export async function signInAndLoadSupabaseProfile(emailAddress: string, passwor
   const fallbackProfile = normalizeUserProfile({
     username: email.split("@")[0],
     displayName: email.split("@")[0],
-    legalName: email.split("@")[0],
-    legalFirstName: email.split("@")[0],
+    // A contact address is not a supplied legal identity. Complete it before signing.
+    legalName: "",
+    legalFirstName: "",
     emailAddress: email,
   });
 

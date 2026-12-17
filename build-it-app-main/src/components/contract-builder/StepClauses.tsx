@@ -49,7 +49,7 @@ export default function StepClauses({ data, onChange, sampleTrack, onSampleTrack
 
   return (
     <div>
-      <h1 tabIndex={-1} className="mb-6 text-2xl font-bold outline-none">Sample Disclosure</h1>
+      <h1 tabIndex={-1} className="mb-6 text-2xl font-bold outline-hidden">Sample Disclosure</h1>
 
       <div className="space-y-6">
         <fieldset>
@@ -76,7 +76,7 @@ export default function StepClauses({ data, onChange, sampleTrack, onSampleTrack
                     samplePortion: hasStructuredSample ? data.samplePortion : "",
                   });
                 }} />
-                <span className="flex h-10 items-center justify-center rounded-md border border-transparent text-sm font-semibold text-muted-foreground transition-colors peer-checked:border-border peer-checked:bg-background peer-checked:text-foreground peer-checked:shadow-sm peer-focus-visible:ring-2 peer-focus-visible:ring-ring">{choice.label}</span>
+                <span className="flex h-10 items-center justify-center rounded-md border border-transparent text-sm font-semibold text-muted-foreground transition-colors peer-checked:border-border peer-checked:bg-background peer-checked:text-foreground peer-checked:shadow-xs peer-focus-visible:ring-2 peer-focus-visible:ring-ring">{choice.label}</span>
               </label>
             ))}
           </div>
@@ -94,7 +94,7 @@ export default function StepClauses({ data, onChange, sampleTrack, onSampleTrack
                   aria-label="Seconds Used"
                   value={data.samplePortion}
                   onChange={(event) => onChange({ samplePortion: event.target.value })}
-                  className="h-11 w-full rounded-lg border border-border bg-card px-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring/30"
+                  className="h-11 w-full rounded-lg border border-border bg-card px-3 text-sm text-foreground focus:outline-hidden focus:ring-2 focus:ring-ring/30"
                 >
                   <option value="">Select range</option>
                   {SAMPLE_SECONDS_PRESETS.map((preset) => (

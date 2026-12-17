@@ -282,7 +282,7 @@ export default function AccountAccess({
       <div className="mx-auto grid min-h-screen w-full max-w-6xl grid-cols-1 lg:grid-cols-[0.86fr_1.14fr]">
         <section className="flex flex-col justify-between border-b border-border bg-card px-6 py-6 lg:border-b-0 lg:border-r lg:px-10 lg:py-10">
           <div className="flex items-center gap-3">
-            <span className="rounded-xl bg-[hsl(var(--sidebar-background))] px-3 py-2 shadow-sm">
+            <span className="rounded-xl bg-[hsl(var(--sidebar-background))] px-3 py-2 shadow-xs">
               <img src={splitLockup} alt="SPLIT" className="h-8 w-auto object-contain" />
             </span>
             <div>
@@ -320,7 +320,7 @@ export default function AccountAccess({
                     setFormNotice("");
                   }}
                   className={`flex h-10 items-center justify-center gap-2 rounded-md text-sm font-semibold transition-colors ${
-                    mode === "create" ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
+                    mode === "create" ? "bg-background text-foreground shadow-xs" : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   <UserPlus className="h-4 w-4" />
@@ -335,7 +335,7 @@ export default function AccountAccess({
                     setFormNotice("");
                   }}
                   className={`flex h-10 items-center justify-center gap-2 rounded-md text-sm font-semibold transition-colors ${
-                    mode !== "create" ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
+                    mode !== "create" ? "bg-background text-foreground shadow-xs" : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   <LogIn className="h-4 w-4" />
@@ -364,7 +364,7 @@ export default function AccountAccess({
             )}
 
             {mode === "create" && (
-              <form onSubmit={handleCreateAccount} className="rounded-lg border border-border bg-card p-4 shadow-sm md:p-6">
+              <form onSubmit={handleCreateAccount} className="rounded-lg border border-border bg-card p-4 shadow-xs md:p-6">
                 <div className="mb-6">
                   <div className="mb-2 flex items-center justify-between text-xs font-semibold text-muted-foreground">
                     <span>
@@ -379,7 +379,7 @@ export default function AccountAccess({
 
                 <div className="min-h-[420px]">
                   <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">{currentPage.eyebrow}</p>
-                  <h2 ref={stepHeading} tabIndex={-1} className="mt-3 text-2xl font-bold tracking-tight outline-none">{currentPage.title}</h2>
+                  <h2 ref={stepHeading} tabIndex={-1} className="mt-3 text-2xl font-bold tracking-tight outline-hidden">{currentPage.title}</h2>
                   <p className="mt-2 max-w-lg text-sm leading-6 text-muted-foreground">{currentPage.description}</p>
 
                   <div className="mt-7">
@@ -437,7 +437,7 @@ export default function AccountAccess({
             )}
 
             {mode === "signin" && (
-              <form onSubmit={handleSignIn} className="rounded-lg border border-border bg-card p-4 shadow-sm md:p-6">
+              <form onSubmit={handleSignIn} className="rounded-lg border border-border bg-card p-4 shadow-xs md:p-6">
                 <div className="mb-5">
                   <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Welcome back</p>
                   <h2 className="mt-3 text-2xl font-bold tracking-tight">Sign in to SPLIT</h2>
@@ -494,7 +494,7 @@ export default function AccountAccess({
             )}
 
             {mode === "reset" && (
-              <form onSubmit={handleResetPassword} className="rounded-lg border border-border bg-card p-4 shadow-sm md:p-6">
+              <form onSubmit={handleResetPassword} className="rounded-lg border border-border bg-card p-4 shadow-xs md:p-6">
                 <div className="mb-5">
                   <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Recovery session</p>
                   <h2 className="mt-3 text-2xl font-bold tracking-tight">Create a new password</h2>
@@ -590,7 +590,7 @@ function PasswordResetRequest({ emailAddress, onBack }: { emailAddress: string; 
   };
 
   return (
-    <form onSubmit={requestReset} className="rounded-lg border border-border bg-card p-4 shadow-sm md:p-6">
+    <form onSubmit={requestReset} className="rounded-lg border border-border bg-card p-4 shadow-xs md:p-6">
       <div className="mb-5">
         <p className="text-xs font-semibold uppercase text-primary">Password reset</p>
         <h2 className="mt-3 text-2xl font-bold">Request reset email</h2>
@@ -656,9 +656,9 @@ function EmailConfirmationPage({
     }
   };
   return (
-    <section className="overflow-hidden rounded-lg border border-primary/15 bg-card shadow-sm">
-      <div className="border-b border-border bg-gradient-to-br from-primary/10 via-card to-secondary/60 px-6 py-8">
-        <div className="flex h-14 w-14 items-center justify-center rounded-lg border border-primary/20 bg-background/70 text-primary shadow-sm backdrop-blur">
+    <section className="overflow-hidden rounded-lg border border-primary/15 bg-card shadow-xs">
+      <div className="border-b border-border bg-linear-to-br from-primary/10 via-card to-secondary/60 px-6 py-8">
+        <div className="flex h-14 w-14 items-center justify-center rounded-lg border border-primary/20 bg-background/70 text-primary shadow-xs backdrop-blur">
           <MailCheck className="h-7 w-7" />
         </div>
         <p className="mt-6 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
@@ -737,7 +737,7 @@ function PersonalInformationPage({
             minLength={3}
             maxLength={24}
             required
-            className="h-12 rounded-full pl-9 pr-5 text-base shadow-sm shadow-foreground/5 md:text-sm"
+            className="h-12 rounded-full pl-9 pr-5 text-base shadow-xs shadow-foreground/5 md:text-sm"
           />
         </div>
         <p className="mt-1 text-xs leading-5 text-muted-foreground">
@@ -755,7 +755,7 @@ function PersonalInformationPage({
           onChange={(event) => updateProfile("emailAddress", normalizeEmailAddress(event.target.value))}
           placeholder="name@example.com"
           required
-          className="h-12 rounded-full px-5 text-base shadow-sm shadow-foreground/5 md:text-sm"
+          className="h-12 rounded-full px-5 text-base shadow-xs shadow-foreground/5 md:text-sm"
         />
       </Field>
 
@@ -766,7 +766,7 @@ function PersonalInformationPage({
           onChange={(event) => updateProfile("legalName", event.target.value)}
           placeholder="Full legal name"
           required
-          className="h-12 rounded-full px-5 text-base shadow-sm shadow-foreground/5 md:text-sm"
+          className="h-12 rounded-full px-5 text-base shadow-xs shadow-foreground/5 md:text-sm"
         />
       </Field>
 
@@ -776,7 +776,7 @@ function PersonalInformationPage({
           value={profile.pkaNames ?? ""}
           onChange={(event) => updateProfile("pkaNames", event.target.value)}
           placeholder="Artist name, producer name, alias"
-          className="h-12 rounded-full px-5 text-base shadow-sm shadow-foreground/5 md:text-sm"
+          className="h-12 rounded-full px-5 text-base shadow-xs shadow-foreground/5 md:text-sm"
         />
       </Field>
 
@@ -789,7 +789,7 @@ function PersonalInformationPage({
               updateProfile("phoneNumber", formatNationalPhoneNumber(profile.phoneNumber ?? "", value));
             }}
           >
-            <SelectTrigger className="h-12 rounded-full px-5 shadow-sm shadow-foreground/5" aria-label="Phone country code">
+            <SelectTrigger className="h-12 rounded-full px-5 shadow-xs shadow-foreground/5" aria-label="Phone country code">
               <SelectValue placeholder="🇺🇸 +1" />
             </SelectTrigger>
             <SelectContent>
@@ -812,7 +812,7 @@ function PersonalInformationPage({
             }
             placeholder="555-000-0000"
             required
-            className="h-12 rounded-full px-5 text-base shadow-sm shadow-foreground/5 md:text-sm"
+            className="h-12 rounded-full px-5 text-base shadow-xs shadow-foreground/5 md:text-sm"
           />
         </div>
       </Field>
@@ -891,7 +891,7 @@ function ProfessionalInformationPage({
             onChange={(event) => updateProfile("ipiNumber", event.target.value)}
             placeholder={skippedPro ? "Skipped for now" : "Optional"}
             disabled={skippedPro}
-            className="h-12 rounded-full px-5 text-base shadow-sm shadow-foreground/5 md:text-sm"
+            className="h-12 rounded-full px-5 text-base shadow-xs shadow-foreground/5 md:text-sm"
           />
         </Field>
       </div>
@@ -903,7 +903,7 @@ function ProfessionalInformationPage({
             value={profile.customProName ?? ""}
             onChange={(event) => updateProfile("customProName", event.target.value)}
             placeholder="Enter PRO or society name"
-            className="h-12 rounded-full px-5 text-base shadow-sm shadow-foreground/5 md:text-sm"
+            className="h-12 rounded-full px-5 text-base shadow-xs shadow-foreground/5 md:text-sm"
           />
         </Field>
       )}
@@ -1164,7 +1164,7 @@ function HelpTip({ label, content }: { label: string; content: string }) {
         type="button"
         aria-label={`${label} help`}
         data-help={content}
-        className="inline-flex h-5 w-5 items-center justify-center rounded-full border border-transparent text-muted-foreground transition-colors hover:border-border hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="inline-flex h-5 w-5 items-center justify-center rounded-full border border-transparent text-muted-foreground transition-colors hover:border-border hover:bg-secondary hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
       >
         <HelpCircle className="h-3.5 w-3.5" />
       </button>

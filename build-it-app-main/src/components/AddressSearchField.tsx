@@ -189,7 +189,7 @@ export default function AddressSearchField({
               onMouseDown={(event) => event.preventDefault()}
               onClick={() => applyAddress(address)}
             >
-              <MapPin className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-primary" />
+              <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
               <span>{formatAddress(address)}</span>
             </button>
           ))}

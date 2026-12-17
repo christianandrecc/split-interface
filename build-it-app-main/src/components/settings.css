@@ -40,7 +40,7 @@
 .settings-save-status[data-applied="true"] { color: hsl(var(--split-verified)); }
 .settings-footer-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 .settings-footer-actions > button { height: 38px; }
-.settings-apply { min-width: 144px; font-size: 12px; }
+.settings-apply { min-width: 144px; font-size: 14px; }
 .settings-page button { touch-action: manipulation; }
 @media (hover: hover) { .settings-nav-item[role="tab"]:not([data-state="active"]):hover { background: hsl(var(--secondary)/.7); } }
 @media (max-width: 1023px) {

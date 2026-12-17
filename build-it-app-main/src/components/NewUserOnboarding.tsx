@@ -89,7 +89,7 @@ function StepBadge({ step, active = false }: { step: number; active?: boolean })
   return (
     <span
       className={cn(
-        "inline-flex h-8 w-8 items-center justify-center rounded-full text-sm font-black shadow-sm",
+        "inline-flex h-8 w-8 items-center justify-center rounded-full text-sm font-black shadow-xs",
         active ? "bg-primary text-primary-foreground" : "bg-sidebar-background text-white",
       )}
     >
@@ -161,7 +161,7 @@ function StartIllustration({ compact = false }: { compact?: boolean }) {
             aria-expanded={detailsOpen}
             aria-controls={detailsId}
             onClick={() => setDetailsOpen(open => !open)}
-            className="flex h-9 w-full items-center justify-between gap-2 rounded-md text-left text-[11px] font-bold text-sidebar hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            className="flex h-9 w-full items-center justify-between gap-2 rounded-md text-left text-[11px] font-bold text-sidebar hover:bg-muted/50 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           >
             <span className="flex items-center gap-2"><NotebookPen className="h-3.5 w-3.5 text-primary" />Optional details</span>
             <ChevronDown className={cn("h-3.5 w-3.5 shrink-0 transition-transform motion-reduce:transition-none", detailsOpen && "rotate-180")} />
@@ -209,11 +209,11 @@ function InviteIllustration({ compact = false }: { compact?: boolean }) {
     return (
       <div className="flex items-center justify-center gap-2">
         <ElephantMascot className="h-12 w-14" />
-        <div className="rounded-2xl border border-border bg-white p-3 shadow-sm">
+        <div className="rounded-2xl border border-border bg-white p-3 shadow-xs">
           <Search className="mb-2 h-6 w-6 text-sidebar-background" strokeWidth={2.1} />
           <div className="h-2 w-16 rounded-full bg-sidebar-background/25" />
         </div>
-        <div className="relative rounded-2xl border border-primary/30 bg-primary/10 p-3 shadow-sm">
+        <div className="relative rounded-2xl border border-primary/30 bg-primary/10 p-3 shadow-xs">
           <Users className="h-7 w-7 text-sidebar-background" strokeWidth={1.9} />
           <span className="absolute -bottom-2 -right-2 inline-flex h-5 w-5 items-center justify-center rounded-full border border-border bg-white text-[12px] font-black text-primary">
             +
@@ -239,7 +239,7 @@ function InviteIllustration({ compact = false }: { compact?: boolean }) {
           {collaboratorRows.map((row) => (
             <div
               key={row.handle}
-              className="grid grid-cols-[38px_minmax(0,1fr)_auto] items-center gap-3 rounded-xl border border-border bg-white px-3 py-2.5 shadow-sm"
+              className="grid grid-cols-[38px_minmax(0,1fr)_auto] items-center gap-3 rounded-xl border border-border bg-white px-3 py-2.5 shadow-xs"
             >
               <span className={cn("flex h-9 w-9 items-center justify-center rounded-full text-xs font-black text-white", row.accent)}>
                 {row.name.charAt(0)}
@@ -260,7 +260,7 @@ function InviteIllustration({ compact = false }: { compact?: boolean }) {
 
       <div className="flex flex-col items-center gap-3">
         <ElephantMascot className="h-20 w-24" />
-        <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-primary/25 bg-primary/10 text-primary shadow-sm">
+        <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-primary/25 bg-primary/10 text-primary shadow-xs">
           <Send className="h-5 w-5" strokeWidth={2.2} />
         </span>
       </div>
@@ -276,7 +276,7 @@ function InviteIllustration({ compact = false }: { compact?: boolean }) {
           </span>
         </div>
 
-        <div className="mt-4 rounded-xl border border-border bg-white p-3 shadow-sm">
+        <div className="mt-4 rounded-xl border border-border bg-white p-3 shadow-xs">
           <div className="flex items-center gap-2">
             <Music2 className="h-5 w-5 text-sidebar-background" strokeWidth={2.2} />
             <span className="text-sm font-black text-sidebar-background">Midnight Drive</span>
@@ -422,7 +422,7 @@ function CounterDiscussion() {
               aria-label="Replay approval preview"
               title="Replay approval preview"
               onClick={() => setApproved(false)}
-              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md hover:bg-emerald-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md hover:bg-emerald-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-emerald-700"
             >
               <RotateCcw className="h-3.5 w-3.5" />
             </button>
@@ -432,7 +432,7 @@ function CounterDiscussion() {
             type="button"
             aria-label="Preview approving this counter"
             onClick={() => setApproved(true)}
-            className="flex items-center justify-center gap-2 rounded-lg bg-emerald-100 text-[11px] font-bold text-emerald-800 hover:bg-emerald-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2"
+            className="flex items-center justify-center gap-2 rounded-lg bg-emerald-100 text-[11px] font-bold text-emerald-800 hover:bg-emerald-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2"
           >
             <ThumbsUp className="h-3.5 w-3.5" />Looks good
           </button>
@@ -461,7 +461,7 @@ function MessageIllustration({ compact = false }: { compact?: boolean }) {
   if (compact) {
     return (
       <div className="relative mx-auto w-full max-w-[220px]">
-        <div className="rounded-2xl border border-border bg-white p-3 shadow-sm">
+        <div className="rounded-2xl border border-border bg-white p-3 shadow-xs">
           <div className="mb-2 flex items-center justify-between">
             <MessageSquareText className="h-5 w-5 text-sidebar-background" strokeWidth={2} />
             <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-black uppercase tracking-[0.08em] text-primary">
@@ -503,7 +503,7 @@ function MessageIllustration({ compact = false }: { compact?: boolean }) {
 
         <div className="mt-2.5 grid min-w-0 grid-cols-[minmax(0,1fr)] gap-2.5 sm:grid-cols-[0.82fr_1.18fr]">
           <div className="grid min-w-0 content-start gap-2">
-            <div className="mr-auto min-w-0 w-[94%] max-w-full rounded-xl rounded-tl-sm border border-border bg-muted/25 px-3 py-2.5 shadow-sm">
+            <div className="mr-auto min-w-0 w-[94%] max-w-full rounded-xl rounded-tl-sm border border-border bg-muted/25 px-3 py-2.5 shadow-xs">
               <p className="mb-1 text-[9px] font-black uppercase tracking-[0.12em] text-muted-foreground sm:text-[10px]">
                 Mina
               </p>
@@ -512,7 +512,7 @@ function MessageIllustration({ compact = false }: { compact?: boolean }) {
               </p>
             </div>
 
-            <div className="ml-auto min-w-0 w-[91%] max-w-full rounded-xl rounded-tr-sm bg-sidebar px-3 py-2.5 text-white shadow-sm">
+            <div className="ml-auto min-w-0 w-[91%] max-w-full rounded-xl rounded-tr-sm bg-sidebar px-3 py-2.5 text-white shadow-xs">
               <p className="text-[11px] font-semibold leading-4 sm:text-xs">
                 Yeah. Try 60/40 and I’ll send the counter.
               </p>
@@ -532,7 +532,7 @@ function MessageIllustration({ compact = false }: { compact?: boolean }) {
                   </p>
                 </div>
               </div>
-              <span className="shrink-0 rounded-full bg-white px-2 py-1 text-[9px] font-black text-sidebar shadow-sm">
+              <span className="shrink-0 rounded-full bg-white px-2 py-1 text-[9px] font-black text-sidebar shadow-xs">
                 100%
               </span>
             </div>
@@ -561,7 +561,7 @@ function MessageIllustration({ compact = false }: { compact?: boolean }) {
                 <ThumbsUp className="h-3 w-3" />
                 Looks good
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[9px] font-black text-sidebar shadow-sm sm:text-[10px]">
+              <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[9px] font-black text-sidebar shadow-xs sm:text-[10px]">
                 <MessageSquareText className="h-3 w-3" />
                 Counter
               </span>
@@ -678,12 +678,12 @@ function SignIllustration({ compact = false }: { compact?: boolean }) {
           {signed ? (
             <div className="flex items-center justify-between gap-1 rounded-lg bg-emerald-100 px-2.5 text-[11px] font-bold text-emerald-800" role="status">
               <span className="flex items-center gap-1.5"><LockKeyhole className="h-3.5 w-3.5 shrink-0" />Signed and locked</span>
-              <button type="button" onClick={() => setSigned(false)} aria-label="Replay signing preview" title="Replay signing preview" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md hover:bg-emerald-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700">
+              <button type="button" onClick={() => setSigned(false)} aria-label="Replay signing preview" title="Replay signing preview" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md hover:bg-emerald-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-emerald-700">
                 <RotateCcw className="h-3.5 w-3.5" />
               </button>
             </div>
           ) : (
-            <button type="button" onClick={() => setSigned(true)} aria-label="Preview signing this SPLIT" className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary text-xs font-bold text-primary-foreground hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+            <button type="button" onClick={() => setSigned(true)} aria-label="Preview signing this SPLIT" className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary text-xs font-bold text-primary-foreground hover:bg-primary/90 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
               <PenLine className="h-4 w-4" />Sign SPLIT
             </button>
           )}
@@ -811,7 +811,7 @@ function ThumbnailVisual({ step }: { step: OnboardingStep }) {
     return (
       <div className="relative h-full w-full">
         <ElephantMascot className="absolute bottom-1 left-2 h-[58px] w-[62px] drop-shadow-none" />
-        <div className="absolute bottom-2 left-[50px] h-[68px] w-[28px] rounded-l-xl border-2 border-sidebar-background/80 bg-gradient-to-br from-white to-primary/10" />
+        <div className="absolute bottom-2 left-[50px] h-[68px] w-[28px] rounded-l-xl border-2 border-sidebar-background/80 bg-linear-to-br from-white to-primary/10" />
         <div className="absolute bottom-2 right-3 flex h-[68px] w-[48px] items-center justify-center rounded-xl border-2 border-dashed border-sidebar-background/70 bg-white shadow-[0_8px_16px_hsl(211_70%_15%/0.08)]">
           <UserPlus className="h-8 w-8 text-sidebar-background" strokeWidth={1.9} />
           <span className="absolute -bottom-2 -right-2 inline-flex h-5 w-5 items-center justify-center rounded-full border border-sidebar-background/40 bg-white text-[13px] font-black text-sidebar-background">
@@ -825,7 +825,7 @@ function ThumbnailVisual({ step }: { step: OnboardingStep }) {
   if (step.id === 3) {
     return (
       <div className="grid h-full w-full min-w-0 grid-cols-[minmax(0,1fr)_12px_minmax(0,1fr)] items-center gap-[3px]">
-        <div className="min-w-0 rounded-lg border border-border bg-white px-1 py-2 shadow-sm">
+        <div className="min-w-0 rounded-lg border border-border bg-white px-1 py-2 shadow-xs">
           <div className="flex items-center justify-center gap-0.5 whitespace-nowrap text-[10px] font-black leading-[14px] text-sidebar">
             <Users className="h-2 w-2 shrink-0" />
             50%
@@ -836,7 +836,7 @@ function ThumbnailVisual({ step }: { step: OnboardingStep }) {
           </div>
         </div>
         <ArrowRight className="h-3 w-3 text-sidebar" strokeWidth={2.4} />
-        <div className="min-w-0 rounded-lg border border-border bg-white px-1 py-2 shadow-sm">
+        <div className="min-w-0 rounded-lg border border-border bg-white px-1 py-2 shadow-xs">
           <div className="flex items-center justify-center gap-0.5 whitespace-nowrap text-[10px] font-black leading-[14px] text-primary">
             <Users className="h-2 w-2 shrink-0" />
             60%
@@ -937,11 +937,11 @@ export default function NewUserOnboarding({ onComplete }: NewUserOnboardingProps
   return (
     <main className="min-h-screen bg-white text-foreground">
       <header className="flex items-center justify-between px-7 py-7 sm:px-14">
-        <img src={splitLockup} alt="SPLIT" className="h-11 w-auto rounded-xl shadow-sm" />
+        <img src={splitLockup} alt="SPLIT" className="h-11 w-auto rounded-xl shadow-xs" />
         <button
           type="button"
           onClick={onComplete}
-          className="rounded-full px-4 py-2 text-sm font-bold text-sidebar-background transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/30"
+          className="rounded-full px-4 py-2 text-sm font-bold text-sidebar-background transition hover:bg-muted focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring/30"
         >
           Skip
         </button>

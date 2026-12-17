@@ -9,8 +9,10 @@ import NotFound from "./pages/NotFound";
 import AccountAccess from "@/components/AccountAccess";
 import NewUserOnboarding from "@/components/NewUserOnboarding";
 import PhoneVerificationGate from "@/components/PhoneVerificationGate";
+import ProfileLoadFailure from "@/components/ProfileLoadFailure";
 import { normalizeUserProfile, type UserProfile } from "@/lib/userProfile";
 import {
+  AuthenticatedProfileLoadError,
   createSupabaseAccountProfile,
   loadProfileSessionForActiveSession,
   normalizeEmailAddress,
@@ -85,6 +87,8 @@ const App = () => {
   const [showAccountCreation, setShowAccountCreation] = useState(false);
   const [showNewUserOnboarding, setShowNewUserOnboarding] = useState(false);
   const [loadingProfile, setLoadingProfile] = useState(true);
+  const [profileLoadError, setProfileLoadError] = useState<AuthenticatedProfileLoadError | null>(null);
+  const profileLoadGeneration = useRef(0);
   const [passwordRecoveryActive, setPasswordRecoveryActive] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
   const signOutPending = useRef(false);
@@ -100,11 +104,23 @@ const App = () => {
     queryClient.clear();
     setActiveAuthUserId(null);
     setUserProfile(null);
+    setProfileLoadError(null);
     setShowAccountCreation(false);
     setShowNewUserOnboarding(false);
     setPasswordRecoveryActive(false);
     setLoadingProfile(userId !== null);
     setSessionRequest(next);
+  }, []);
+
+  const showProfileLoadFailure = useCallback((error: AuthenticatedProfileLoadError) => {
+    authIdentity.current = { ...authIdentity.current, userId: error.userId };
+    if (error.passwordRecovery) recoveryUserId.current = error.userId;
+    clearProfileCache();
+    queryClient.clear();
+    setActiveAuthUserId(null);
+    setUserProfile(null);
+    setProfileLoadError(error);
+    setLoadingProfile(false);
   }, []);
 
   useEffect(() => {
@@ -138,6 +154,7 @@ const App = () => {
   useEffect(() => {
     let active = true;
     const revision = sessionRequest.revision;
+    const generation = profileLoadGeneration.current;
     if (isSupabaseConfigured && sessionRequest.userId === null) return;
 
     async function loadProfile() {
@@ -145,7 +162,7 @@ const App = () => {
         try {
           const session = await loadProfileSessionForActiveSession();
 
-          if (!active || authIdentity.current.revision !== revision) return;
+          if (!active || authIdentity.current.revision !== revision || profileLoadGeneration.current !== generation) return;
           const expectedUserId = authIdentity.current.userId;
           if (expectedUserId && session?.userId !== expectedUserId) {
             if (sessionRequest.userId === undefined && session) invalidateSession(expectedUserId);
@@ -153,9 +170,11 @@ const App = () => {
             return;
           }
           authIdentity.current = { ...authIdentity.current, userId: session?.userId ?? null };
+          setProfileLoadError(null);
           setPasswordRecoveryActive(Boolean(session && (session.passwordRecovery || recoveryUserId.current === session.userId)));
 
           if (session) {
+            profileLoadGeneration.current += 1;
             const normalizedProfile = normalizeUserProfile({
               ...session.profile,
               authUserId: session.userId,
@@ -169,7 +188,12 @@ const App = () => {
             setUserProfile(null);
           }
         } catch (error) {
-          if (active && authIdentity.current.revision === revision) {
+          if (active && authIdentity.current.revision === revision && profileLoadGeneration.current === generation) {
+            if (error instanceof AuthenticatedProfileLoadError) {
+              if (!authIdentity.current.userId || authIdentity.current.userId === error.userId) showProfileLoadFailure(error);
+              else invalidateSession(null);
+              return;
+            }
             authIdentity.current = { ...authIdentity.current, userId: null };
             recoveryUserId.current = null;
             setPasswordRecoveryActive(false);
@@ -203,7 +227,7 @@ const App = () => {
     return () => {
       active = false;
     };
-  }, [sessionRequest, invalidateSession]);
+  }, [sessionRequest, invalidateSession, showProfileLoadFailure]);
 
   useEffect(() => {
     if (!isSupabaseConfigured || !activeAuthUserId) return;
@@ -327,10 +351,26 @@ const App = () => {
 
   const handleSignIn = async (emailAddress: string, password: string) => {
     const revision = authIdentity.current.revision;
-    const result = await signInAndLoadSupabaseProfile(emailAddress, password);
+    const generation = profileLoadGeneration.current;
+    let result;
+    try {
+      result = await signInAndLoadSupabaseProfile(emailAddress, password);
+    } catch (error) {
+      if (error instanceof AuthenticatedProfileLoadError &&
+        (authIdentity.current.revision === revision || authIdentity.current.userId === error.userId)) {
+        if (profileLoadGeneration.current !== generation && authIdentity.current.userId === error.userId) return;
+        showProfileLoadFailure(error);
+        return;
+      }
+      throw error;
+    }
     if (authIdentity.current.revision !== revision && authIdentity.current.userId !== result.userId) {
       throw new Error("Your account changed. Please sign in again.");
     }
+    // Ignore an older background restore after this sign-in has loaded its profile.
+    profileLoadGeneration.current += 1;
+    setProfileLoadError(null);
+    setLoadingProfile(false);
     clearProfileCache();
     setActiveAuthUserId(result.userId ?? null);
     persistProfile(result.profile, result.userId ?? null);
@@ -406,7 +446,7 @@ const App = () => {
       <QueryClientProvider client={queryClient}>
         <TooltipProvider>
           <main className="flex min-h-screen items-center justify-center bg-background text-foreground">
-            <div className="rounded-xl border border-border bg-card px-5 py-4 text-sm font-semibold shadow-sm">
+            <div className="rounded-xl border border-border bg-card px-5 py-4 text-sm font-semibold shadow-xs">
               Loading SPLIT account…
             </div>
           </main>
@@ -420,7 +460,19 @@ const App = () => {
       <TooltipProvider>
         <Toaster />
         <Sonner />
-        {userProfile && !showAccountCreation && !passwordRecoveryActive ? (
+        {profileLoadError ? (
+          <ProfileLoadFailure
+            onRetry={() => {
+              const next = { ...authIdentity.current, revision: authIdentity.current.revision + 1 };
+              authIdentity.current = next;
+              setProfileLoadError(null);
+              setLoadingProfile(true);
+              setSessionRequest(next);
+            }}
+            onSignOut={handleSignOut}
+            signingOut={signingOut}
+          />
+        ) : userProfile && !showAccountCreation && !passwordRecoveryActive ? (
           <PhoneVerificationGate profile={userProfile} onSignOut={handleSignOut}>
           {showNewUserOnboarding ? <NewUserOnboarding onComplete={completeNewUserOnboarding} /> : <BrowserRouter>
             <Routes>

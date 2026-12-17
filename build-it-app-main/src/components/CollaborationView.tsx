@@ -56,6 +56,7 @@ import {
   type SplitVersion,
 } from "@/lib/splitSheetNegotiation";
 import type { UserProfile } from "@/lib/userProfile";
+import { hasRenderableRecordText } from "@/lib/splitRecordText";
 import ConversationInvitations from "@/components/ConversationInvitations";
 import CounterOfferDialog from "@/components/CounterOfferDialog";
 import DealSummary from "@/components/DealSummary";
@@ -77,6 +78,7 @@ type CollaborationViewProps = {
   userProfile: UserProfile;
   initialDealId?: string;
   onOpenAgreement?: (id: string) => void;
+  onCompleteSigningIdentity?: () => void;
   onReloadDocuments?: () => void;
   reloading?: boolean;
   onUpdateDocument: (
@@ -85,7 +87,8 @@ type CollaborationViewProps = {
   ) => StoredSplitSheetDocument | void | Promise<StoredSplitSheetDocument | void>;
 };
 
-export default function CollaborationView({ documents, userProfile, initialDealId, onUpdateDocument, onOpenAgreement, onReloadDocuments, reloading = false }: CollaborationViewProps) {
+export default function CollaborationView({ documents, userProfile, initialDealId, onUpdateDocument, onOpenAgreement, onCompleteSigningIdentity, onReloadDocuments, reloading = false }: CollaborationViewProps) {
+  const hasSigningName = hasRenderableRecordText(userProfile.legalName);
   const deals = useMemo(
     () => documents.map((document) => documentToNegotiationDeal(document, userProfile)).filter(Boolean) as NegotiationDeal[],
     [documents, userProfile],
@@ -472,6 +475,10 @@ export default function CollaborationView({ documents, userProfile, initialDealI
 
   const signDeal = async () => {
     if (!selectedDeal || !currentVersion || !readyToSign) return;
+    if (!hasSigningName) {
+      toast.error("Add your legal name to your profile before signing.");
+      return;
+    }
 
     const preparedSignatures = buildSplitSheetSignatureRecords(selectedDeal.document, currentVersion.id);
     const viewerSignature = preparedSignatures.find(
@@ -588,15 +595,16 @@ export default function CollaborationView({ documents, userProfile, initialDealI
                       </div>
                       {!viewerHasSigned && <button
                         type="button"
-                        onClick={signDeal}
-                        disabled={savingWrite}
+                        onClick={hasSigningName ? signDeal : onCompleteSigningIdentity}
+                        disabled={savingWrite || (!hasSigningName && !onCompleteSigningIdentity)}
                         aria-busy={savingWrite}
                         className="split-press inline-flex items-center justify-center gap-2 rounded-lg bg-[hsl(var(--split-verified))] px-4 py-2 text-sm font-bold text-white hover:opacity-90"
                       >
                         <FileSignature className="h-4 w-4" />
-                        Sign
+                        {hasSigningName ? "Sign" : "Complete signing details"}
                       </button>}
                     </div>
+                    {!viewerHasSigned && !hasSigningName && <p className="mt-2 text-sm text-destructive">Add your legal name to your profile before signing.</p>}
                   </div>
                 )}
               </div>
@@ -649,14 +657,14 @@ export default function CollaborationView({ documents, userProfile, initialDealI
                     }
                   }}
                   placeholder={canMessage ? "Message the collaborators..." : "This conversation is read-only"}
-                  className="min-h-[44px] min-w-0 flex-1 resize-none rounded-lg border border-border bg-background px-3 py-2 text-sm outline-none placeholder:text-muted-foreground/60 focus:ring-2 focus:ring-ring/30"
+                  className="min-h-[44px] min-w-0 flex-1 resize-none rounded-lg border border-border bg-background px-3 py-2 text-sm outline-hidden placeholder:text-muted-foreground/60 focus:ring-2 focus:ring-ring/30"
                 />
                 <button
                   type="button"
                   onClick={() => void sendTextMessage()}
                   disabled={!canMessage || !composerText.trim() || savingWrite}
                   aria-busy={savingWrite}
-                  className="split-press flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-40"
+                  className="split-press flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-40"
                   aria-label="Send message"
                   title="Send message"
                 >
@@ -696,7 +704,7 @@ function ChatListSidebar({
   });
 
   return (
-    <aside aria-label="Split conversations" className={`split-chat-sidebar ${mobileChatOpen ? "hidden" : "flex"} h-full min-h-0 w-full flex-col border-r border-border bg-card md:flex md:w-[280px] md:flex-shrink-0 xl:w-[300px]`}>
+    <aside aria-label="Split conversations" className={`split-chat-sidebar ${mobileChatOpen ? "hidden" : "flex"} h-full min-h-0 w-full flex-col border-r border-border bg-card md:flex md:w-[280px] md:shrink-0 xl:w-[300px]`}>
       <div className="border-b border-border px-4 py-4">
         <h1 className="text-lg font-bold">Messages</h1>
         <label className="split-chat-search"><Search size={16} aria-hidden="true" /><input type="search" aria-label="Search splits" placeholder="Search splits" value={search} onChange={(event) => setSearch(event.target.value)} /></label>
@@ -742,7 +750,7 @@ function ChatListSidebar({
                   <div className="mt-1 flex items-center justify-between gap-2">
                     <p className="min-w-0 truncate text-xs text-muted-foreground">{latestMessage?.body ?? "No messages yet"}</p>
                     {deal.pendingActionCount > 0 && (
-                      <span aria-label="Action needed from you" title="Action needed from you" className="flex h-5 min-w-5 flex-shrink-0 items-center justify-center rounded-full bg-primary px-1.5 text-[10px] font-bold text-primary-foreground">
+                      <span aria-label="Action needed from you" title="Action needed from you" className="flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-primary px-1.5 text-[10px] font-bold text-primary-foreground">
                         {deal.pendingActionCount}
                       </span>
                     )}
@@ -795,7 +803,7 @@ function ChatHeader({
           type="button"
           onClick={onBack}
           aria-label="Back to deal chats"
-          className="inline-flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:bg-secondary md:hidden"
+          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:bg-secondary md:hidden"
         >
           <ArrowLeft className="h-4 w-4" />
         </button>
@@ -1200,7 +1208,7 @@ function SplitBars({ allocations }: { allocations: SplitAllocation[] }) {
 
 function Avatar({ participant, small }: { participant: DealParticipant; small?: boolean }) {
   return (
-    <span className={`flex flex-shrink-0 items-center justify-center rounded-full bg-primary/10 font-bold text-primary ${small ? "h-7 w-7 text-[10px]" : "h-9 w-9 text-xs"}`}>
+    <span className={`flex shrink-0 items-center justify-center rounded-full bg-primary/10 font-bold text-primary ${small ? "h-7 w-7 text-[10px]" : "h-9 w-9 text-xs"}`}>
       {participant.initials}
     </span>
   );

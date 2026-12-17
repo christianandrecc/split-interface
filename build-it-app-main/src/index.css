@@ -1,6 +1,7 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss" source(none);
+@import "./tailwind-compat.css";
+@config "../tailwind.config.ts";
+@source "./";
 
 @layer base {
   :root {
@@ -112,6 +113,15 @@
 }
 
 @layer base {
+  button, [role="button"] {
+    cursor: pointer;
+  }
+
+  input::placeholder, textarea::placeholder {
+    color: #9ca3af;
+    opacity: 1;
+  }
+
   * {
     @apply border-border;
   }
@@ -125,6 +135,18 @@
 }
 
 @layer utilities {
+  /* Tailwind 4 no longer reads the v3 container configuration. */
+  .container {
+    width: 100%;
+    max-width: none;
+    margin-inline: auto;
+    padding-inline: 2rem;
+  }
+
+  @media (min-width: 1400px) {
+    .container { max-width: 1400px; }
+  }
+
   .split-shell-surface {
     background: hsl(var(--background));
   }
@@ -161,7 +183,7 @@
 
 @layer components {
   .field-input {
-    @apply w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm outline-none transition-shadow placeholder:text-muted-foreground/50 focus:ring-2 focus:ring-ring/30;
+    @apply w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm outline-hidden transition-shadow placeholder:text-muted-foreground/50 focus:ring-2 focus:ring-ring/30;
   }
 }
 

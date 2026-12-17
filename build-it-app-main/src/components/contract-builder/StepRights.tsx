@@ -209,7 +209,7 @@ export default function StepRights({ data, onChange }: Props) {
                   value={data.designatedContactAuthority}
                   onChange={(event) => onChange({ designatedContactAuthority: event.target.value })}
                   placeholder="What this person/entity is allowed to submit or export."
-                  className="min-h-[78px] w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-ring/30 placeholder:text-muted-foreground/50"
+                  className="min-h-[78px] w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm outline-hidden focus:ring-2 focus:ring-ring/30 placeholder:text-muted-foreground/50"
                 />
               </label>
             </div>
@@ -217,7 +217,7 @@ export default function StepRights({ data, onChange }: Props) {
         </section>
 
         <div className="flex gap-3 rounded-lg border border-primary/15 bg-primary/5 px-4 py-3 text-xs leading-5 text-muted-foreground">
-          <Send className="mt-0.5 h-4 w-4 flex-shrink-0 text-primary" />
+          <Send className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
           <p>
             Export and submission choices come next. This screen collects the metadata those linked PRO and MLC accounts need.
           </p>

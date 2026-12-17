@@ -47,7 +47,7 @@ export default function StepReview({ data, onEdit }: Props) {
 
   return (
     <div>
-      <h1 tabIndex={-1} className="mb-6 text-2xl font-bold outline-none">Review Draft</h1>
+      <h1 tabIndex={-1} className="mb-6 text-2xl font-bold outline-hidden">Review Draft</h1>
 
       <div className="space-y-4">
         <Section icon={Music} title="Work" onEdit={() => onEdit("metadata")}>

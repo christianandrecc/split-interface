@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "./configuredZod.js";
 
 function catalogUrl(value: string, artwork = false) {
   try {
